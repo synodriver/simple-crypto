@@ -3,10 +3,10 @@
 
 #include "simplecrypto.h"
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(_WIN64)
 #define DLLEXPORT __declspec(dllexport)
 #define swap_uint32 _byteswap_ulong
-#elif
+#else
 #define DLLEXPORT
 #define swap_uint32 __builtin_bswap32
 #endif /* _WIN32 */
